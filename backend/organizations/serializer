@@ -1,0 +1,20 @@
+from rest_framework import serializers
+from .models import User
+from .utils import mask_email   # ✅ IMPORT
+
+
+class UserSerializer(serializers.ModelSerializer):
+    email = serializers.SerializerMethodField()
+
+    class Meta:
+        model = User
+        fields = ['id', 'username', 'email', 'role']
+
+    def get_email(self, obj):
+        request = self.context.get('request')
+
+        # Safe check
+        if request and request.user.role == 'JUNIOR':
+            return mask_email(obj.email)
+
+        return obj.email
