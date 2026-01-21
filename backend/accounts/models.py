@@ -13,6 +13,7 @@ class Organization(models.Model):
 class User(AbstractUser):
     ROLE_CHOICES = (
         ('ADMIN', 'Admin'),
+        ('SENIOR',''),
         ('JUNIOR', 'Junior'),
     )
 
